@@ -25,6 +25,10 @@ npm run generate-md
 
 ## Blobs
 
+![blob-sweat.gif](emojis/Blobs/blob-sweat.gif)
+![blob-wave.gif](emojis/Blobs/blob-wave.gif)
+![blob_help.png](emojis/Blobs/blob_help.png)
+![blob_thanks.png](emojis/Blobs/blob_thanks.png)
 ![blobaww.png](emojis/Blobs/blobaww.png)
 ![blobcheeky.png](emojis/Blobs/blobcheeky.png)
 ![blobcheer.png](emojis/Blobs/blobcheer.png)
@@ -65,6 +69,7 @@ npm run generate-md
 ![amazon.png](emojis/Logos/amazon.png)
 ![dominos.png](emojis/Logos/dominos.png)
 ![dribbble.png](emojis/Logos/dribbble.png)
+![figma.png](emojis/Logos/figma.png)
 ![jira.png](emojis/Logos/jira.png)
 ![nasa.png](emojis/Logos/nasa.png)
 ![netflix.png](emojis/Logos/netflix.png)
@@ -82,6 +87,7 @@ npm run generate-md
 ![avocato.png](emojis/Memes/avocato.png)
 ![awesome.png](emojis/Memes/awesome.png)
 ![bepis.png](emojis/Memes/bepis.png)
+![chefs-kiss.png](emojis/Memes/chefs-kiss.png)
 ![drake_dislike.png](emojis/Memes/drake_dislike.png)
 ![drake_like.png](emojis/Memes/drake_like.png)
 ![facing_think.png](emojis/Memes/facing_think.png)
@@ -166,18 +172,23 @@ npm run generate-md
 
 ## Programming
 
+![approved.png](emojis/Programming/approved.png)
 ![babel.png](emojis/Programming/babel.png)
 ![bacon.png](emojis/Programming/bacon.png)
 ![docker.png](emojis/Programming/docker.png)
 ![electron.png](emojis/Programming/electron.png)
 ![exe.png](emojis/Programming/exe.png)
+![github.png](emojis/Programming/github.png)
 ![gopher.png](emojis/Programming/gopher.png)
 ![gulp.png](emojis/Programming/gulp.png)
 ![js.png](emojis/Programming/js.png)
+![kubernetes.png](emojis/Programming/kubernetes.png)
+![lgtm.png](emojis/Programming/lgtm.png)
 ![my_computer.png](emojis/Programming/my_computer.png)
 ![nginx.png](emojis/Programming/nginx.png)
 ![nodejs.png](emojis/Programming/nodejs.png)
 ![nowindows.png](emojis/Programming/nowindows.png)
+![partydeploy.gif](emojis/Programming/partydeploy.gif)
 ![pug.png](emojis/Programming/pug.png)
 ![python.png](emojis/Programming/python.png)
 ![react.png](emojis/Programming/react.png)
@@ -185,7 +196,10 @@ npm run generate-md
 ![rust.png](emojis/Programming/rust.png)
 ![swift.png](emojis/Programming/swift.png)
 ![vim.png](emojis/Programming/vim.png)
+![vite.png](emojis/Programming/vite.png)
+![vitest.png](emojis/Programming/vitest.png)
 ![vue.png](emojis/Programming/vue.png)
+![wip.png](emojis/Programming/wip.png)
 ![yarn.png](emojis/Programming/yarn.png)
 
 ## Random
@@ -201,6 +215,7 @@ npm run generate-md
 ![parental_advisory.png](emojis/Random/parental_advisory.png)
 ![perfect.png](emojis/Random/perfect.png)
 ![polarbear.png](emojis/Random/polarbear.png)
+![rubberduck.png](emojis/Random/rubberduck.png)
 ![spam.png](emojis/Random/spam.png)
 ![unicorn.png](emojis/Random/unicorn.png)
 ![vomit.gif](emojis/Random/vomit.gif)
