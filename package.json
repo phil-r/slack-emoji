@@ -9,10 +9,10 @@
   "scripts": {
     "start": "node download.js",
     "download": "node download.js",
-    "generate-md": "node generate-md.js"
+    "generate-md": "node generate-md.js",
+    "test": "node --test"
   },
-  "dependencies": {
-    "async": "^3.2.4",
-    "request": "^2.88.2"
+  "engines": {
+    "node": ">=22"
   }
 }

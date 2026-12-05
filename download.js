@@ -1,52 +1,49 @@
-const fs = require('fs');
-const request = require('request');
-const queue = require('async').queue;
-const config = require('./config.json');
+const { createWriteStream } = require('node:fs');
+const { extname } = require('node:path');
+const { pipeline } = require('node:stream/promises');
+const { SLACK_TOKEN } = require('./config.json');
 
-const SLACK_TOKEN = config.SLACK_TOKEN;
-const API_URL = `https://slack.com/api/emoji.list`;
+const API_URL = 'https://slack.com/api/emoji.list';
 
-request(
-  {
-    uri: API_URL,
-    json: true,
+async function main() {
+  const response = await fetch(API_URL, {
     headers: { Authorization: `Bearer ${SLACK_TOKEN}` },
-  },
-  (err, _resp, obj) => {
-    if (err || obj?.ok !== true) {
-      console.error(`Slack emoji.list failed: ${err?.message || obj?.error || 'unexpected response'}`);
-      process.exitCode = 1;
-      return;
-    }
-    downloadEmojis(obj);
-  }
-);
-
-function downloadEmojis(resp) {
-  const { emoji } = resp;
-  const q = queue(download, 10);
-  q.drain = function () {
-    console.log('all emojis have been downloaded to `/downloads` folder');
-  };
-  Object.keys(emoji).forEach((key) => {
-    q.push({ name: key, uri: emoji[key] });
+    redirect: 'error',
   });
-}
-
-function download(obj, cb) {
-  const { name, uri } = obj;
-  if (!uri.startsWith('http')) {
-    return cb();
+  const obj = await response.json();
+  if (!response.ok || obj?.ok !== true) {
+    throw new Error(obj?.error || (response.ok ? 'unexpected response' : `HTTP ${response.status}`));
   }
-  request(uri)
-    .on('error', (err) => {
-      console.error(err);
-      cb(err);
-    })
-    .pipe(fs.createWriteStream(`downloads/${createName(name, uri)}`))
-    .on('finish', cb);
+  if (!obj.emoji || typeof obj.emoji !== 'object' || Array.isArray(obj.emoji)) {
+    throw new Error('unexpected response');
+  }
+
+  const entries = Object.entries(obj.emoji).values();
+  await Promise.all(Array.from({ length: 10 }, async () => {
+    for (const [name, uri] of entries) {
+      if (typeof uri !== 'string' || !/^https?:\/\//i.test(uri)) continue;
+      try {
+        await download(name, uri);
+      } catch (err) {
+        console.error(`Download failed for ${name}: ${err.message}`);
+        process.exitCode = 1;
+      }
+    }
+  }));
+  if (!process.exitCode) console.log('all emojis have been downloaded to `/downloads` folder');
 }
 
-function createName(name, uri) {
-  return `${name}.${uri.split('.').pop()}`;
+async function download(name, uri) {
+  const response = await fetch(uri);
+  if (!response.ok || !response.body) {
+    await response.body?.cancel();
+    throw new Error(`HTTP ${response.status}`);
+  }
+  const extension = extname(new URL(uri).pathname);
+  await pipeline(response.body, createWriteStream(`downloads/${name}${extension}`));
 }
+
+main().catch((err) => {
+  console.error(`Slack emoji.list failed: ${err.message}`);
+  process.exitCode = 1;
+});
