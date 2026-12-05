@@ -12,7 +12,12 @@ request(
     json: true,
     headers: { Authorization: `Bearer ${SLACK_TOKEN}` },
   },
-  (err, resp, obj) => {
+  (err, _resp, obj) => {
+    if (err || obj?.ok !== true) {
+      console.error(`Slack emoji.list failed: ${err?.message || obj?.error || 'unexpected response'}`);
+      process.exitCode = 1;
+      return;
+    }
     downloadEmojis(obj);
   }
 );
